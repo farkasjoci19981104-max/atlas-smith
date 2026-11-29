@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080d">
+  <title>ATLAS–SMITH</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #05080d;
+      color: #eaf2ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    .logo {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #42a5ff;
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #8996a8;
+      margin-top: 10px;
+    }
+
+    .panel {
+      background: #101722;
+      border: 1px solid #243246;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .status {
+      color: #55d69e;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      background: #070c13;
+      color: white;
+      border: 1px solid #34445a;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #42a5ff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #1685ff;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    .response {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #c9d8eb;
+      min-height: 30px;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">🐺</div>
+      <h1>ATLAS–SMITH</h1>
+      <div class="subtitle">Personal AI Assistant</div>
+    </header>
+
+    <section class="panel">
+      <div class="status">● SYSTEM ONLINE</div>
+      <h2>Üdvözöllek, Atlas!</h2>
+      <p>Az ATLAS–SMITH rendszer elindult.</p>
+      <p class="subtitle">
+        Saját digitális asszisztensed első verziója.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>💬 Kommunikáció</h2>
+
+      <textarea
+        id="message"
+        placeholder="Írd ide az üzeneted..."
+      ></textarea>
+
+      <button onclick="sendMessage()">
+        Üzenet küldése
+      </button>
+
+      <h3>Smith válasza:</h3>
+
+      <div id="response" class="response">
+        Várom az első üzenetedet.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>⚙️ Rendszerinformáció</h2>
+      <p>Projekt: ATLAS–SMITH</p>
+      <p>Verzió: 1.0</p>
+      <p>Platform: Web</p>
+      <p>Kapcsolat: HTTPS-ready</p>
+    </section>
+
+    <footer>
+      ATLAS–SMITH © 2026
+    </footer>
+
+  </div>
+
+  <script>
+    function sendMessage() {
+      const message = document
+        .getElementById("message")
+        .value
+        .trim();
+
+      const response = document
+        .getElementById("response");
+
+      if (!message) {
+        response.textContent =
+          "Smith: Írj nekem egy üzenetet!";
+        return;
+      }
+
+      response.textContent =
+        "Smith: Üzeneted megérkezett.\n\n" +
+        "Ezt írtad: " + message +
+        "\n\nEz az ATLAS–SMITH első tesztverziója. " +
+        "A valódi mesterséges intelligencia " +
+        "kapcsolatot a következő fejlesztési " +
+        "lépésben építjük be.";
+    }
+  </script>
+</body>
+</html>
